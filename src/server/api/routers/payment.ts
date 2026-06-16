@@ -353,7 +353,6 @@ export const paymentRouter = createTRPCRouter({
 
                 // Check for auto-delivery (digital goods)
                 const listing = payment.transaction.listing;
-                // @ts-ignore - Fields might be missing in generated types if not regenerated, but they exist in DB
                 const hasAutoDelivery = listing.login_username || listing.digital_file_url || listing.access_code;
 
                 const nextStatus = hasAutoDelivery ? TransactionStatus.ITEM_TRANSFERRED : TransactionStatus.PAID;
@@ -375,19 +374,15 @@ export const paymentRouter = createTRPCRouter({
                     let deliveryMessage = "🤖 **SYSTEM AUTO-DELIVERY** 🤖\n\n";
                     deliveryMessage += "Terima kasih telah melakukan pembayaran. Berikut adalah detail pesanan Anda:\n\n";
 
-                    // @ts-ignore
                     if (listing.login_username) {
                         deliveryMessage += `👤 **Username:** \`${listing.login_username}\`\n`;
                     }
-                    // @ts-ignore
                     if (listing.login_password) {
                         deliveryMessage += `🔑 **Password:** \`${listing.login_password}\`\n`;
                     }
-                    // @ts-ignore
                     if (listing.digital_file_url) {
                         deliveryMessage += `📂 **File Download:** [Klik untuk Download](${listing.digital_file_url})\n`;
                     }
-                    // @ts-ignore
                     if (listing.access_code) {
                         deliveryMessage += `🔐 **Access Code:** \`${listing.access_code}\`\n`;
                     }

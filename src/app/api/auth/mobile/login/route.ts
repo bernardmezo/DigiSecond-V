@@ -1,3 +1,10 @@
+// Map UserRole (from DB) to Role (for JWT)
+function mapUserRoleToRole(userRole: string): "BUYER" | "SELLER" | "ADMIN" {
+    if (userRole === "ADMIN") return "ADMIN";
+    if (userRole === "SELLER") return "SELLER";
+    // treat "USER" and fallback as "BUYER"
+    return "BUYER";
+}
 import { NextResponse } from "next/server";
 import { db } from "@/server/db";
 import { signJWT } from "@/lib/jwt";
@@ -53,10 +60,11 @@ export async function POST(req: Request) {
         }
 
         // Generate JWT token
+
         const token = signJWT({
             sub: user.user_id,
             email: user.email,
-            role: user.role,
+            role: mapUserRoleToRole(user.role),
             tier: user.tier,
             verified: user.is_verified,
             suspended: user.is_suspended,
@@ -68,7 +76,7 @@ export async function POST(req: Request) {
                 id: user.user_id,
                 email: user.email,
                 name: user.name,
-                role: user.role,
+                role: mapUserRoleToRole(user.role),
                 tier: user.tier,
                 verified: user.is_verified,
             },

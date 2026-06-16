@@ -2,7 +2,6 @@
 import { z } from "zod";
 import { createTRPCRouter, protectedProcedure, publicProcedure } from "../trpc";
 import { getPlatformConfig, SystemConfigKey } from "../../config";
-import { UserRole } from "@prisma/client";
 import { TRPCError } from "@trpc/server";
 
 export const systemConfigRouter = createTRPCRouter({
@@ -18,7 +17,7 @@ export const systemConfigRouter = createTRPCRouter({
      * Get all configuration with metadata (Admin only)
      */
     getAdminConfig: protectedProcedure.query(async ({ ctx }) => {
-        if (ctx.session.user.role !== UserRole.ADMIN) {
+        if (ctx.session.user.role !== "ADMIN") {
             throw new TRPCError({ code: "FORBIDDEN", message: "Hanya admin yang dapat mengakses konfigurasi" });
         }
 
@@ -44,7 +43,7 @@ export const systemConfigRouter = createTRPCRouter({
             })
         )
         .mutation(async ({ ctx, input }) => {
-            if (ctx.session.user.role !== UserRole.ADMIN) {
+            if (ctx.session.user.role !== "ADMIN") {
                 throw new TRPCError({ code: "FORBIDDEN", message: "Hanya admin yang dapat mengubah konfigurasi" });
             }
 

@@ -19,6 +19,12 @@ function envOrUndefined(key: string): string | undefined {
 
 export type Role = "BUYER" | "SELLER" | "ADMIN";
 
+function mapUserRoleToRole(userRole: string): Role {
+    if (userRole === "ADMIN") return "ADMIN";
+    if (userRole === "SELLER") return "SELLER";
+    return "BUYER";
+}
+
 /**
  * Module augmentation for next-auth types
  * Adds custom fields to the session user
@@ -77,7 +83,7 @@ export const authOptions: NextAuthOptions = {
         async jwt({ token, user, trigger }) {
             if (user) {
                 token.id = user.id;
-                token.role = user.role;
+                token.role = mapUserRoleToRole(user.role);
                 token.verified = user.verified;
                 token.suspended = user.suspended;
                 token.tier = user.tier;
@@ -92,7 +98,7 @@ export const authOptions: NextAuthOptions = {
 
                 if (freshUser) {
                     token.tier = (freshUser as any).tier;
-                    token.role = freshUser.role;
+                    token.role = mapUserRoleToRole(freshUser.role);
                     token.verified = freshUser.is_verified;
                     token.suspended = freshUser.is_suspended;
                     // Add other fields if necessary

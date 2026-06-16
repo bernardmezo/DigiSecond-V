@@ -1,0 +1,63 @@
+# Dependencies (will be installed inside container)
+node_modules
+
+# Build output
+.next
+dist
+build
+out
+
+# Version control
+.git
+.gitignore
+
+# Environment & secrets (sensitive)
+.env
+.env.*
+.npmrc
+
+# Documentation (not needed in image)
+*.md
+docs/
+digisecond-deployment-guide.md
+RULES.md
+SYSTEM_SPECIFICATION.md
+
+# Scripts (dev/seed tools, not needed at runtime)
+scripts/
+
+# Nginx config (separate service, not part of Node app)
+nginx/
+
+# Docker files
+Dockerfile
+docker-compose.yml
+docker-compose*.yml
+.dockerignore
+
+# IDE & editors
+.vscode
+.idea
+
+# Agent workspace
+.agent
+
+# Test output
+coverage/
+
+# Logs
+*.log
+
+# Mobile sub-project
+mobile/
+
+# Config files (not needed at runtime)
+.eslintrc.json
+postcss.config.mjs
+tailwind.config.ts
+vitest.config.ts
+tsconfig.json
+next-env.d.ts
+
+# OS
+.DS_Store

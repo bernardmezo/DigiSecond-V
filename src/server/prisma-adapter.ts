@@ -5,6 +5,14 @@
 import { PrismaClient } from "@prisma/client";
 import type { Adapter } from "next-auth/adapters";
 
+type AdapterRole = "BUYER" | "SELLER" | "ADMIN";
+
+function mapUserRoleToAdapterRole(userRole: string): AdapterRole {
+    if (userRole === "ADMIN") return "ADMIN";
+    if (userRole === "SELLER") return "SELLER";
+    return "BUYER";
+}
+
 export function CustomPrismaAdapter(prisma: PrismaClient): Adapter {
     return {
         async createUser(user) {
@@ -24,7 +32,7 @@ export function CustomPrismaAdapter(prisma: PrismaClient): Adapter {
                 name: created.name,
                 image: created.avatar_url,
                 emailVerified: created.is_verified ? new Date() : null,
-                role: created.role,
+                role: mapUserRoleToAdapterRole(created.role),
                 verified: created.is_verified,
                 suspended: created.is_suspended,
                 tier: created.tier,
@@ -42,7 +50,7 @@ export function CustomPrismaAdapter(prisma: PrismaClient): Adapter {
                 name: user.name,
                 image: user.avatar_url,
                 emailVerified: user.is_verified ? new Date() : null,
-                role: user.role,
+                role: mapUserRoleToAdapterRole(user.role),
                 verified: user.is_verified,
                 suspended: user.is_suspended,
                 tier: user.tier,
@@ -60,7 +68,7 @@ export function CustomPrismaAdapter(prisma: PrismaClient): Adapter {
                 name: user.name,
                 image: user.avatar_url,
                 emailVerified: user.is_verified ? new Date() : null,
-                role: user.role,
+                role: mapUserRoleToAdapterRole(user.role),
                 verified: user.is_verified,
                 suspended: user.is_suspended,
                 tier: user.tier,
@@ -85,7 +93,7 @@ export function CustomPrismaAdapter(prisma: PrismaClient): Adapter {
                 name: user.name,
                 image: user.avatar_url,
                 emailVerified: user.is_verified ? new Date() : null,
-                role: user.role,
+                role: mapUserRoleToAdapterRole(user.role),
                 verified: user.is_verified,
                 suspended: user.is_suspended,
                 tier: user.tier,
@@ -108,7 +116,7 @@ export function CustomPrismaAdapter(prisma: PrismaClient): Adapter {
                 name: updated.name,
                 image: updated.avatar_url,
                 emailVerified: updated.is_verified ? new Date() : null,
-                role: updated.role,
+                role: mapUserRoleToAdapterRole(updated.role),
                 verified: updated.is_verified,
                 suspended: updated.is_suspended,
                 tier: updated.tier,
@@ -184,7 +192,7 @@ export function CustomPrismaAdapter(prisma: PrismaClient): Adapter {
                     name: user.name,
                     image: user.avatar_url,
                     emailVerified: user.is_verified ? new Date() : null,
-                    role: user.role,
+                    role: mapUserRoleToAdapterRole(user.role),
                     verified: user.is_verified,
                     suspended: user.is_suspended,
                     tier: user.tier,

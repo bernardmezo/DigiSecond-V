@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import "~/styles/globals.css";
+import "../styles/globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { CursorProvider, Cursor, CursorFollow } from "@/components/ui/custom-cursor";
 import { AuthProvider } from "@/components/providers/AuthProvider";
@@ -8,8 +7,10 @@ import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { Toaster } from "sonner"; // Added Toaster
 import { TRPCReactProvider } from "@/trpc/react";
 import { GlobalChatWidget } from "@/components/chat/GlobalChatWidget";
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+    
+const inter = {
+  className: "",
+};
 
 export const metadata: Metadata = {
     title: {
@@ -55,7 +56,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="id" className={inter.variable} suppressHydrationWarning>
+        <html lang="id" suppressHydrationWarning>
             <body className="min-h-screen bg-white antialiased dark:bg-gray-900 overflow-x-hidden">
                 <AuthProvider>
                     <TRPCReactProvider>
